@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../data/lungs_conditions_models.dart';
+import '../mentzer_detail_screen.dart';
 
 /// Chronic disease risk assessment list for organ overview screens.
 class RiskAssessmentSection extends StatelessWidget {
@@ -68,18 +69,29 @@ class _RiskMetricCard extends StatelessWidget {
       dangerAccent: dangerAccent,
       dangerBackgroundStart: dangerBackgroundStart,
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: colors.border.withValues(alpha: 0.85),
-          width: 1.2,
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => MentzerDetailScreen(
+              value: metric.value,
+              status: metric.tone == LungsRiskTone.positive ? 'optimal' : 'moderate',
+            ),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: colors.border.withValues(alpha: 0.85),
+            width: 1.2,
+          ),
+          gradient: LinearGradient(
+            colors: [colors.backgroundStart, cardGradientEnd],
+          ),
         ),
-        gradient: LinearGradient(
-          colors: [colors.backgroundStart, cardGradientEnd],
-        ),
-      ),
       child: Row(
         children: [
           Container(
@@ -136,6 +148,7 @@ class _RiskMetricCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

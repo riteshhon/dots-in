@@ -59,10 +59,11 @@ class OrganConditionsAppBar extends StatelessWidget {
               context,
               selectedOrgan: organName,
             ),
-            icon: const Icon(
-              Icons.smart_toy_outlined,
-              color: Colors.white,
-              size: 22,
+            icon: Image.asset(
+              'assets/images/appbar_organ_icon.png',
+              width: 24,
+              height: 24,
+              fit: BoxFit.contain,
             ),
           ),
         ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/organ_metrics_dropdown_sheet.dart';
@@ -46,8 +45,12 @@ class PhenotypeHeader extends StatelessWidget {
                     OrganMetricsDropdownSheet.show(context);
                   }
                 },
-                icon: const Icon(Icons.smart_toy_outlined, size: 22),
-                color: AppColors.onBackground,
+                icon: Image.asset(
+                  'assets/images/appbar_organ_icon.png',
+                  width: 24,
+                  height: 24,
+                  fit: BoxFit.contain,
+                ),
               ),
             ],
           ),

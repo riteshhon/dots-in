@@ -105,40 +105,48 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
               final activeNeuro = _activeNeuro ?? data.neuroMetrics.active;
               final series = data.neuroMetrics.seriesFor(activeNeuro);
 
-              return CustomScrollView(
-                physics: const BouncingScrollPhysics(),
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.screen,
-                      AppSpacing.sm,
-                      AppSpacing.screen,
-                      AppSpacing.xxl,
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.screen,
                     ),
-                    sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                        PhenotypeHeader(
-                          title: data.screenTitle,
-                          tabs: data.tabs,
-                          activeTab: activeTab,
-                          onTabSelected: (tab) =>
-                              setState(() => _activeTab = tab),
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
-                        HealthConditionsOverview(
-                          data: data.bodyOverview,
-                          onHighlightTap: _onHighlightTap,
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Center(
-                          child: SegmentedPill(
-                            options: data.neuroMetrics.options,
-                            selected: activeNeuro,
-                            accentSelected: true,
-                            onSelected: (v) =>
-                                _onNeuroChanged(v, data.neuroMetrics),
+                    child: PhenotypeHeader(
+                      title: data.screenTitle,
+                      tabs: data.tabs,
+                      activeTab: activeTab,
+                      onTabSelected: (tab) =>
+                          setState(() => _activeTab = tab),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Expanded(
+                    child: CustomScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.screen,
+                            AppSpacing.sm,
+                            AppSpacing.screen,
+                            AppSpacing.xxl,
                           ),
-                        ),
+                          sliver: SliverList(
+                            delegate: SliverChildListDelegate([
+                              HealthConditionsOverview(
+                                data: data.bodyOverview,
+                                onHighlightTap: _onHighlightTap,
+                              ),
+                              const SizedBox(height: AppSpacing.lg),
+                              Center(
+                                child: SegmentedPill(
+                                  options: data.neuroMetrics.options,
+                                  selected: activeNeuro,
+                                  accentSelected: true,
+                                  onSelected: (v) =>
+                                      _onNeuroChanged(v, data.neuroMetrics),
+                                ),
+                              ),
                         const SizedBox(height: AppSpacing.xl),
                         ActivityLevelsChart(
                           series: series,
@@ -157,7 +165,10 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
                     ),
                   ),
                 ],
-              );
+              ),
+            ),
+          ],
+        );
             },
           ),
         ),
