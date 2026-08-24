@@ -1,0 +1,261 @@
+{
+  "screen_title": "Phenotype",
+  "tabs": [
+    "Genotype",
+    "Phenotype"
+  ],
+  "active_tab": "Phenotype",
+  "body_overview": {
+    "title": "Health Conditions Overview",
+    "highlights": [
+      {
+        "id": "lungs",
+        "location": "lungs_left",
+        "label": "Chronics Lungs Problem",
+        "type": "warning",
+        "side": "left"
+      },
+      {
+        "id": "knee",
+        "location": "knee_left",
+        "label": "Knee Problems",
+        "type": "warning",
+        "side": "left"
+      },
+      {
+        "id": "neck",
+        "location": "neck",
+        "label": "Recovery slight pain in the left side neck.",
+        "action": "View in Details",
+        "type": "info",
+        "side": "right"
+      }
+    ]
+  },
+  "neuro_metrics": {
+    "options": [
+      "Dopamine",
+      "Serotonin"
+    ],
+    "active": "Serotonin",
+    "series": {
+      "Dopamine": {
+        "title": "Dopamine Levels During Physical Activity",
+        "y_label": "Meditation Stats",
+        "x_min": 0,
+        "x_max": 120,
+        "y_min": 50,
+        "y_max": 100,
+        "threshold": 77,
+        "legend": [
+          {
+            "label": "Warm Up Phase",
+            "color": "#00E676"
+          },
+          {
+            "label": "Peak Activity",
+            "color": "#FF3B3B"
+          },
+          {
+            "label": "Recovery Phase",
+            "color": "#FF8A3D"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 78
+          },
+          {
+            "x": 12,
+            "y": 96
+          },
+          {
+            "x": 22,
+            "y": 80
+          },
+          {
+            "x": 35,
+            "y": 58
+          },
+          {
+            "x": 48,
+            "y": 72
+          },
+          {
+            "x": 58,
+            "y": 84
+          },
+          {
+            "x": 68,
+            "y": 81
+          },
+          {
+            "x": 78,
+            "y": 80
+          },
+          {
+            "x": 88,
+            "y": 57
+          },
+          {
+            "x": 98,
+            "y": 88
+          },
+          {
+            "x": 108,
+            "y": 51
+          },
+          {
+            "x": 120,
+            "y": 66
+          }
+        ]
+      },
+      "Serotonin": {
+        "title": "Serotonin Levels During Physical Activity",
+        "y_label": "Meditation Stats",
+        "x_min": 0,
+        "x_max": 120,
+        "y_min": 50,
+        "y_max": 100,
+        "threshold": 77,
+        "legend": [
+          {
+            "label": "Warm Up Phase",
+            "color": "#00E676"
+          },
+          {
+            "label": "Peak Activity",
+            "color": "#FF3B3B"
+          },
+          {
+            "label": "Recovery Phase",
+            "color": "#FF8A3D"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 70
+          },
+          {
+            "x": 12,
+            "y": 82
+          },
+          {
+            "x": 24,
+            "y": 92
+          },
+          {
+            "x": 36,
+            "y": 75
+          },
+          {
+            "x": 48,
+            "y": 64
+          },
+          {
+            "x": 60,
+            "y": 88
+          },
+          {
+            "x": 72,
+            "y": 78
+          },
+          {
+            "x": 84,
+            "y": 70
+          },
+          {
+            "x": 96,
+            "y": 90
+          },
+          {
+            "x": 108,
+            "y": 60
+          },
+          {
+            "x": 120,
+            "y": 74
+          }
+        ]
+      }
+    }
+  },
+  "condition": {
+    "name": "Hyperprolactinemia",
+    "score_title": "Hyperprolactinemia Score",
+    "score_subtitle": "From all projects",
+    "prediction_percent": 95,
+    "prediction_label": "Based on Hormone",
+    "about_title": "ABOUT Hyperprolactinemia",
+    "description": "This condition is characterized by abnormally high levels of prolactin in the blood, which can result from various factors, including dopamine dysfunction, certain medications, or tumors of the pituitary gland (prolactinomas)."
+  },
+  "immune_system": {
+    "title": "Immune system strength",
+    "strength_percent": 30,
+    "card_header": "Immune System Recommendation:",
+    "recommendation_title": "Maintaining a strong immune system is essential for overall health and protection against illness.",
+    "recommendation_intro": "We recommend:",
+    "recommendations": [
+      "Eating a balanced diet rich in fruits, vegetables, and proteins.",
+      "Staying hydrated and getting enough sleep (7–8 hours).",
+      "Regular exercise to boost immunity and reduce stress."
+    ],
+    "strengths_title": "Strengths :",
+    "weakness_title": "Weakness :",
+    "strengths": [
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      }
+    ],
+    "weaknesses": [
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      },
+      {
+        "value": "0.05",
+        "name": "HCV Antibody"
+      }
+    ]
+  }
+}

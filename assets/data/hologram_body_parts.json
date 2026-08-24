@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "image": {
+    "asset": "assets/images/hologram_body.png",
+    "width": 437,
+    "height": 571
+  },
+  "figure_bounds": {
+    "left": 0.05,
+    "top": 0.04,
+    "width": 0.90,
+    "height": 0.78
+  },
+  "parts": {
+    "brain": { "x": 0.467, "y": 0.077 },
+    "eyes": { "x": 0.467, "y": 0.105 },
+    "neck": { "x": 0.485, "y": 0.147 },
+    "shoulder_left": { "x": 0.394, "y": 0.217 },
+    "shoulder_right": { "x": 0.595, "y": 0.217 },
+    "lungs_left": { "x": 0.449, "y": 0.245 },
+    "lungs_right": { "x": 0.522, "y": 0.245 },
+    "heart": { "x": 0.503, "y": 0.273 },
+    "spine": { "x": 0.503, "y": 0.343 },
+    "stomach": { "x": 0.503, "y": 0.357 },
+    "pelvis": { "x": 0.485, "y": 0.455 },
+    "knee_left": { "x": 0.412, "y": 0.585 },
+    "knee_right": { "x": 0.540, "y": 0.585 },
+    "ankle_left": { "x": 0.412, "y": 0.748 },
+    "ankle_right": { "x": 0.595, "y": 0.748 }
+  },
+  "aliases": {
+    "head": "brain",
+    "forehead": "brain",
+    "eye": "eyes",
+    "throat": "neck",
+    "left_shoulder": "shoulder_left",
+    "right_shoulder": "shoulder_right",
+    "chest": "lungs_right",
+    "lung": "lungs_right",
+    "lungs": "lungs_right",
+    "left_lung": "lungs_left",
+    "right_lung": "lungs_right",
+    "abdomen": "stomach",
+    "gut": "stomach",
+    "liver": "stomach",
+    "kidney": "stomach",
+    "kidneys": "stomach",
+    "back": "spine",
+    "hip": "pelvis",
+    "knee": "knee_left",
+    "left_knee": "knee_left",
+    "right_knee": "knee_right",
+    "foot": "ankle_left",
+    "feet": "ankle_left",
+    "ankle": "ankle_left"
+  }
+}

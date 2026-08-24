@@ -54,6 +54,11 @@ flutter:
 
   uses-material-design: true
 
+  assets:
+    - assets/data/phenotype_home.json
+    - assets/data/hologram_body_parts.json
+    - assets/images/hologram_body.png
+
   fonts:
     - family: Orbitron
       fonts:
