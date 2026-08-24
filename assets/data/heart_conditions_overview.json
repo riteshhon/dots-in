@@ -1,0 +1,117 @@
+{
+  "screen_title": "Heart Conditions Overview",
+  "hero": {
+    "title": "Heart Organ Overview",
+    "image_asset": "assets/images/heart_organ.png",
+    "parts": {
+      "aorta": { "x": 0.60, "y": 0.22 },
+      "vena_cava": { "x": 0.42, "y": 0.28 },
+      "chamber_lower": { "x": 0.42, "y": 0.70 }
+    },
+    "highlights": [
+      {
+        "id": "cardiac_past",
+        "part": "vena_cava",
+        "label": "Better Cardiac Condition than Past.",
+        "type": "info",
+        "side": "left"
+      },
+      {
+        "id": "recovery_phase",
+        "part": "aorta",
+        "label": "Recovery phase with mild discomfort noted",
+        "action": "View in Details ->",
+        "type": "info",
+        "side": "right"
+      },
+      {
+        "id": "minor_blockage",
+        "part": "chamber_lower",
+        "label": "Notice a minor blockage in the lower 4 th chamber.",
+        "type": "alert",
+        "side": "left"
+      }
+    ]
+  },
+  "gauge": {
+    "title": "Heart Attack (Myocardial Infarction)",
+    "percent": 30
+  },
+  "recommendation": {
+    "title": "For individuals who have experienced a heart attack (myocardial infarction), it is crucial to follow these health recommendations:",
+    "items": [
+      "1. Adopt a Heart-Healthy Diet – Eat more fruits, vegetables, whole grains, and lean proteins. Reduce salt, sugar, and unhealthy fats.",
+      "2. Regular Exercise – Engage in at least 30 minutes of moderate exercise (walking, cycling, swimming) most days of the week.",
+      "3. Manage Stress – Practice meditation, deep breathing, or yoga to keep stress levels in check.",
+      "4. Quit Smoking & Limit Alcohol – Avoid tobacco and limit alcohol intake to protect your heart.",
+      "5. Monitor Blood Pressure & Cholesterol – Regularly check your vitals and follow medical advice if needed.",
+      "6. Take Prescribed Medications – Follow your doctor's recommendations for heart health management.",
+      "7. Seek Immediate Help for Symptoms – If you experience chest pain, shortness of breath, or nausea, get medical help immediately."
+    ],
+    "strengths_title": "Strengths :",
+    "weakness_title": "Weakness :",
+    "strengths": [
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" }
+    ],
+    "weaknesses": [
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" }
+    ]
+  },
+  "risk_assessment": {
+    "title": "Chronic Heart Disease Risk Assessment",
+    "metrics": [
+      {
+        "id": "mentzer",
+        "name": "Mentzer",
+        "reference": "12.3 - 15.5 secs",
+        "value": "16.7",
+        "tone": "warning"
+      },
+      {
+        "id": "hcv_1",
+        "name": "HCV AntiBody",
+        "reference": "< 0.389",
+        "value": "56.6",
+        "tone": "positive"
+      },
+      {
+        "id": "apolipoprotein",
+        "name": "Apolipoprotine A1",
+        "reference": "12.3 - 15.5 secs",
+        "value": "14.9",
+        "tone": "danger"
+      },
+      {
+        "id": "prothorombine",
+        "name": "Prothorombine Time",
+        "reference": "12.3 - 15.5 secs",
+        "value": "6.2",
+        "tone": "warning"
+      },
+      {
+        "id": "hcv_2",
+        "name": "HCV AntiBody",
+        "reference": "< 0.389",
+        "value": "26.0",
+        "tone": "positive"
+      },
+      {
+        "id": "immunoglobulim",
+        "name": "Immunoglobulim E2",
+        "reference": "< 152.9 KUI/L",
+        "value": "69",
+        "tone": "danger"
+      }
+    ]
+  }
+}

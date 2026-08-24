@@ -36,13 +36,11 @@ class LungsHeroData {
   const LungsHeroData({
     required this.title,
     required this.imageAsset,
-    required this.parts,
     required this.highlights,
   });
 
   final String title;
   final String imageAsset;
-  final Map<String, Offset> parts;
   final List<LungsHighlight> highlights;
 
   factory LungsHeroData.fromJson(Map<String, dynamic> json) {
@@ -57,7 +55,6 @@ class LungsHeroData {
     return LungsHeroData(
       title: json['title'] as String,
       imageAsset: json['image_asset'] as String,
-      parts: parts,
       highlights: (json['highlights'] as List<dynamic>)
           .map(
             (entry) =>

@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/metric_chip.dart';
+import '../../../shared/widgets/metric_grid.dart';
 import '../data/phenotype_models.dart';
 
 /// Card presenting immune system recommendations, strengths, and weaknesses.
@@ -21,9 +22,7 @@ class ImmuneRecommendationCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF070D0E),
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(
-          color: AppColors.accentHolo.withValues(alpha: 0.50),
-        ),
+        border: Border.all(color: AppColors.accentHolo.withValues(alpha: 0.50)),
       ),
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
       child: Column(
@@ -110,7 +109,7 @@ class ImmuneRecommendationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _MetricGrid(tags: data.strengths, tone: MetricChipTone.strength),
+          MetricGrid(tags: data.strengths, tone: MetricChipTone.strength),
           const SizedBox(height: 16),
 
           // ── Weakness ─────────────────────────────────────────────────────
@@ -125,38 +124,9 @@ class ImmuneRecommendationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _MetricGrid(tags: data.weaknesses, tone: MetricChipTone.weakness),
+          MetricGrid(tags: data.weaknesses, tone: MetricChipTone.weakness),
         ],
       ),
-    );
-  }
-}
-
-class _MetricGrid extends StatelessWidget {
-  const _MetricGrid({required this.tags, required this.tone});
-
-  final List<MetricTag> tags;
-  final MetricChipTone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const gap = 8.0;
-        final itemWidth = (constraints.maxWidth - gap * 2) / 3;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: tags
-              .map(
-                (tag) => SizedBox(
-                  width: itemWidth,
-                  child: MetricChip(value: tag.value, name: tag.name, tone: tone),
-                ),
-              )
-              .toList(),
-        );
-      },
     );
   }
 }

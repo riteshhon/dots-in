@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/organ_metrics_dropdown_sheet.dart';
 import '../../../shared/widgets/segmented_pill.dart';
 
 class PhenotypeHeader extends StatelessWidget {
@@ -12,7 +13,6 @@ class PhenotypeHeader extends StatelessWidget {
     required this.tabs,
     required this.activeTab,
     required this.onTabSelected,
-    this.onBack,
     this.onProfile,
   });
 
@@ -20,7 +20,6 @@ class PhenotypeHeader extends StatelessWidget {
   final List<String> tabs;
   final String activeTab;
   final ValueChanged<String> onTabSelected;
-  final VoidCallback? onBack;
   final VoidCallback? onProfile;
 
   @override
@@ -40,8 +39,14 @@ class PhenotypeHeader extends StatelessWidget {
                 ),
               ),
               IconButton(
-                onPressed: onProfile,
-                icon: const Icon(Icons.personal_injury_outlined, size: 22),
+                onPressed: () {
+                  if (onProfile != null) {
+                    onProfile!();
+                  } else {
+                    OrganMetricsDropdownSheet.show(context);
+                  }
+                },
+                icon: const Icon(Icons.smart_toy_outlined, size: 22),
                 color: AppColors.onBackground,
               ),
             ],

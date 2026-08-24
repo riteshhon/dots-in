@@ -5,15 +5,10 @@ import 'package:flutter/material.dart';
 
 /// Rotating 3D sci-fi pedestal platform + glowing blue circular hologram grid behind the body.
 class PlatformRingOverlayPainter extends CustomPainter {
-  PlatformRingOverlayPainter({
-    required this.ringT,
-    this.centerYFactor = 0.84,
-    this.drawPedestalOnly = false,
-  });
+  PlatformRingOverlayPainter({required this.ringT, this.centerYFactor = 0.84});
 
   final double ringT;
   final double centerYFactor;
-  final bool drawPedestalOnly;
 
   static const _blueMain = Color(0xFF003BE5);
   static const _blueBright = Color(0xFF007BFF);
@@ -22,64 +17,17 @@ class PlatformRingOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!drawPedestalOnly) {
-      // A. Glowing Blue Circular Background Disc & Hologram Grid behind body core
-      final bodyCenter = Offset(size.width * 0.5, size.height * 0.36);
-      final bgRadius = size.width * 0.38;
-
-      // 1. Soft Radial Blue/Cyan Hologram Aura Disc behind body
-      canvas.drawCircle(
-        bodyCenter,
-        bgRadius * 1.15,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            bodyCenter,
-            bgRadius * 1.15,
-            [
-              _cyanGlow.withValues(alpha: 0.18),
-              _blueMain.withValues(alpha: 0.12),
-              Colors.transparent,
-            ],
-            const [0.0, 0.5, 1.0],
-          ),
-      );
-
-      // 2. Concentric Hologram Circular Grid Rings
-      final circlePaint = Paint()
-        ..color = _cyanGlow.withValues(alpha: 0.22)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2;
-
-      canvas.drawCircle(bodyCenter, bgRadius * 0.95, circlePaint);
-      canvas.drawCircle(bodyCenter, bgRadius * 0.65, circlePaint);
-      canvas.drawCircle(bodyCenter, bgRadius * 0.35, circlePaint);
-
-      // 3. Rotating Dashed Circular Scanner Arc behind body
-      final rotAngle = ringT * math.pi * 2;
-      final arcPaint = Paint()
-        ..color = _cyanGlow.withValues(alpha: 0.45)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.8;
-
-      final arcRect = Rect.fromCircle(center: bodyCenter, radius: bgRadius * 0.95);
-      for (int i = 0; i < 4; i++) {
-        canvas.drawArc(
-          arcRect,
-          rotAngle + (i * math.pi / 2) + 0.2,
-          0.5,
-          false,
-          arcPaint,
-        );
-      }
-    }
-
-    // B. Rotating 3D Sci-Fi Pedestal Platform Overlay under feet
+    // Rotating 3D Sci-Fi Pedestal Platform Overlay under organ / feet
     final c = Offset(size.width * 0.5, size.height * centerYFactor);
     final baseW = size.width * 0.78;
     final baseH = baseW * 0.32; // 3D perspective ellipse ratio
 
     // 1. Soft Cyan/Blue Bottom Radial Glow
-    final glowRect = Rect.fromCenter(center: c, width: baseW * 1.20, height: baseH * 1.40);
+    final glowRect = Rect.fromCenter(
+      center: c,
+      width: baseW * 1.20,
+      height: baseH * 1.40,
+    );
     canvas.drawOval(
       glowRect,
       Paint()
@@ -215,7 +163,11 @@ class PlatformRingOverlayPainter extends CustomPainter {
     // 5. White/Cyan Center Platform Disc (under feet)
     final centerW = baseW * 0.38;
     final centerH = baseH * 0.38;
-    final centerOval = Rect.fromCenter(center: c.translate(0, -2), width: centerW, height: centerH);
+    final centerOval = Rect.fromCenter(
+      center: c.translate(0, -2),
+      width: centerW,
+      height: centerH,
+    );
 
     // Platform gradient fill
     canvas.drawOval(
@@ -250,19 +202,12 @@ class PlatformRingOverlayPainter extends CustomPainter {
 
 /// Clean horizontal connector lines + pulsing hotspot dots.
 class CalloutLinksPainter extends CustomPainter {
-  CalloutLinksPainter({
-    required this.highlights,
-    required this.pulse,
-  });
+  CalloutLinksPainter({required this.highlights, required this.pulse});
 
   final List<
-      ({
-        String id,
-        Offset hotspot,
-        Offset cardEdge,
-        Color color,
-        bool isInfo,
-      })> highlights;
+    ({String id, Offset hotspot, Offset cardEdge, Color color, bool isInfo})
+  >
+  highlights;
   final double pulse;
 
   @override
@@ -293,24 +238,15 @@ class CalloutLinksPainter extends CustomPainter {
       );
 
       // Solid colored dot
-      canvas.drawCircle(
-        h.hotspot,
-        r,
-        Paint()..color = h.color,
-      );
+      canvas.drawCircle(h.hotspot, r, Paint()..color = h.color);
 
       // Inner white core dot
-      canvas.drawCircle(
-        h.hotspot,
-        r * 0.45,
-        Paint()..color = Colors.white,
-      );
+      canvas.drawCircle(h.hotspot, r * 0.45, Paint()..color = Colors.white);
     }
   }
 
   @override
   bool shouldRepaint(covariant CalloutLinksPainter oldDelegate) {
-    return oldDelegate.pulse != pulse ||
-        oldDelegate.highlights != highlights;
+    return oldDelegate.pulse != pulse || oldDelegate.highlights != highlights;
   }
 }

@@ -68,15 +68,23 @@ class _ImmuneStrengthGaugeState extends State<ImmuneStrengthGauge>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          widget.title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontFamily: AppFonts.display,
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.8,
+        SizedBox(
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.center,
+            child: Text(
+              widget.title,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              style: const TextStyle(
+                fontFamily: AppFonts.display,
+                color: Colors.white,
+                fontSize: 14.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.4,
+              ),
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.md),

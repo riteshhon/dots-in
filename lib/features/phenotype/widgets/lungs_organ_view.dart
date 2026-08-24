@@ -170,7 +170,6 @@ class _LungsOrganViewState extends State<LungsOrganView>
                         painter: PlatformRingOverlayPainter(
                           ringT: _ringSpin.value,
                           centerYFactor: 0.74,
-                          drawPedestalOnly: true,
                         ),
                       ),
                     ),
