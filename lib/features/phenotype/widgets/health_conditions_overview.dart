@@ -9,9 +9,11 @@ class HealthConditionsOverview extends StatelessWidget {
   const HealthConditionsOverview({
     super.key,
     required this.data,
+    this.onHighlightTap,
   });
 
   final BodyOverviewData data;
+  final ValueChanged<BodyHighlight>? onHighlightTap;
 
   @override
   Widget build(BuildContext context) {
@@ -32,19 +34,7 @@ class HealthConditionsOverview extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         HologramBodyView(
           highlights: data.highlights,
-          onHighlightTap: (h) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  h.action != null
-                      ? '${h.label} — ${h.action}'
-                      : h.label,
-                ),
-                duration: const Duration(seconds: 2),
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
-          },
+          onHighlightTap: onHighlightTap,
         ),
       ],
     );

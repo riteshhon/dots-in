@@ -57,7 +57,9 @@ flutter:
   assets:
     - assets/data/phenotype_home.json
     - assets/data/hologram_body_parts.json
+    - assets/data/lungs_conditions_overview.json
     - assets/images/hologram_body.png
+    - assets/images/lungs_organ.png
 
   fonts:
     - family: Orbitron

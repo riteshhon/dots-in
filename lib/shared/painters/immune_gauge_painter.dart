@@ -7,6 +7,7 @@ class ImmuneGaugePainter extends CustomPainter {
   ImmuneGaugePainter({
     required this.progress,
     this.glowPulse = 1.0,
+    this.accentColor = const Color(0xFFFF3B3B),
   });
 
   /// Clamped progress value (0.0 to 1.0).
@@ -14,6 +15,9 @@ class ImmuneGaugePainter extends CustomPainter {
 
   /// Optional glow pulse multiplier for subtle ambient breathing effect.
   final double glowPulse;
+
+  /// Primary gauge accent color (e.g. Red for 30% Immune, Yellow for 66% Lungs).
+  final Color accentColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -23,6 +27,15 @@ class ImmuneGaugePainter extends CustomPainter {
     final radius = minDim * 0.38;
 
     if (radius <= 0) return;
+
+    // Derive palette from accentColor
+    final darkBgColor = HSLColor.fromColor(accentColor)
+        .withLightness(0.12)
+        .withSaturation(0.8)
+        .toColor();
+    final brightTickColor = HSLColor.fromColor(accentColor)
+        .withLightness(0.60)
+        .toColor();
 
     // Tachometer scale angles: start at ~130° (~7 o'clock) sweep 280° to ~410° (~5 o'clock)
     const startAngle = math.pi * 0.72; // ~130°
@@ -34,8 +47,8 @@ class ImmuneGaugePainter extends CustomPainter {
     final bgGlowPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          const Color(0xFF6E0D0D).withValues(alpha: 0.45 * glowPulse),
-          const Color(0xFF280505).withValues(alpha: 0.20 * glowPulse),
+          darkBgColor.withValues(alpha: 0.55 * glowPulse),
+          darkBgColor.withValues(alpha: 0.22 * glowPulse),
           Colors.transparent,
         ],
         stops: const [0.0, 0.60, 1.0],
@@ -43,7 +56,7 @@ class ImmuneGaugePainter extends CustomPainter {
     canvas.drawCircle(center, radius * 1.45, bgGlowPaint);
 
     // -------------------------------------------------------------------------
-    // 2. Outer Glowing Crimson Ring Circle
+    // 2. Outer Glowing Accent Ring Circle
     // -------------------------------------------------------------------------
     final outerRingRadius = radius + (radius * 0.14);
 
@@ -52,7 +65,7 @@ class ImmuneGaugePainter extends CustomPainter {
       center,
       outerRingRadius,
       Paint()
-        ..color = const Color(0xFFFF3B3B).withValues(alpha: 0.35 * glowPulse)
+        ..color = accentColor.withValues(alpha: 0.35 * glowPulse)
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(3.0, radius * 0.03)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.035),
@@ -63,7 +76,7 @@ class ImmuneGaugePainter extends CustomPainter {
       center,
       outerRingRadius,
       Paint()
-        ..color = const Color(0xFFFF3B3B)
+        ..color = accentColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(1.2, radius * 0.012),
     );
@@ -150,8 +163,8 @@ class ImmuneGaugePainter extends CustomPainter {
       );
 
       final tickColor = isPassed
-          ? const Color(0xFFFF4D4D)
-          : (isMajor ? const Color(0xFF7A2020) : const Color(0xFF381010));
+          ? brightTickColor
+          : (isMajor ? darkBgColor.withValues(alpha: 0.8) : darkBgColor.withValues(alpha: 0.4));
 
       final tickWidth = isMajor ? math.max(1.8, radius * 0.016) : math.max(1.0, radius * 0.008);
 
@@ -161,7 +174,7 @@ class ImmuneGaugePainter extends CustomPainter {
           p1,
           p2,
           Paint()
-            ..color = const Color(0xFFFF4D4D).withValues(alpha: 0.6)
+            ..color = brightTickColor.withValues(alpha: 0.6)
             ..strokeWidth = tickWidth * 2
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.015),
         );
@@ -231,10 +244,10 @@ class ImmuneGaugePainter extends CustomPainter {
         ..shader = SweepGradient(
           startAngle: startAngle,
           endAngle: startAngle + sweepAngle,
-          colors: const [
-            Color(0xFFFF6600),
-            Color(0xFFFF3B3B),
-            Color(0xFFFF1A1A),
+          colors: [
+            accentColor.withValues(alpha: 0.7),
+            accentColor,
+            brightTickColor,
           ],
           transform: GradientRotation(startAngle),
         ).createShader(Rect.fromCircle(center: center, radius: (segInnerR + segOuterR) / 2))
@@ -269,10 +282,10 @@ class ImmuneGaugePainter extends CustomPainter {
         final blockGradient = SweepGradient(
           startAngle: startAngle,
           endAngle: startAngle + sweepAngle,
-          colors: const [
-            Color(0xFFFF7700),
-            Color(0xFFFF3B3B),
-            Color(0xFFFF1A1A),
+          colors: [
+            accentColor,
+            brightTickColor,
+            accentColor,
           ],
           transform: GradientRotation(startAngle),
         ).createShader(Rect.fromCircle(center: center, radius: radius));
@@ -292,7 +305,7 @@ class ImmuneGaugePainter extends CustomPainter {
           pInner,
           pOuter,
           Paint()
-            ..color = const Color(0xFF230808)
+            ..color = darkBgColor.withValues(alpha: 0.5)
             ..strokeWidth = segStrokeWidth * 0.8
             ..strokeCap = StrokeCap.round,
         );
@@ -300,7 +313,7 @@ class ImmuneGaugePainter extends CustomPainter {
     }
 
     // -------------------------------------------------------------------------
-    // 7. Inner Dark Hub Circle & Glowing Crimson Border
+    // 7. Inner Dark Hub Circle & Glowing Border
     // -------------------------------------------------------------------------
     final hubRadius = radius - (radius * 0.36);
 
@@ -316,12 +329,12 @@ class ImmuneGaugePainter extends CustomPainter {
 
     canvas.drawCircle(center, hubRadius, Paint()..shader = hubShader);
 
-    // Glowing Crimson Inner Border Ring
+    // Glowing Inner Border Ring
     canvas.drawCircle(
       center,
       hubRadius,
       Paint()
-        ..color = const Color(0xFFFF1A1A).withValues(alpha: 0.45 * glowPulse)
+        ..color = accentColor.withValues(alpha: 0.45 * glowPulse)
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(4.0, radius * 0.04)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.03),
@@ -331,7 +344,7 @@ class ImmuneGaugePainter extends CustomPainter {
       center,
       hubRadius,
       Paint()
-        ..color = const Color(0xFFFF2A2A)
+        ..color = accentColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(1.8, radius * 0.015),
     );
@@ -381,7 +394,7 @@ class ImmuneGaugePainter extends CustomPainter {
     );
 
     // -------------------------------------------------------------------------
-    // 9. Bottom Curved Crimson Accent Arc (Base Glass Reflection)
+    // 9. Bottom Curved Accent Arc (Base Glass Reflection)
     // -------------------------------------------------------------------------
     final bottomArcCenter = Offset(size.width / 2, size.height * 0.94);
     final bottomArcRect = Rect.fromCenter(
@@ -397,7 +410,7 @@ class ImmuneGaugePainter extends CustomPainter {
       math.pi * 0.84,
       false,
       Paint()
-        ..color = const Color(0xFFFF3B3B).withValues(alpha: 0.35 * glowPulse)
+        ..color = accentColor.withValues(alpha: 0.35 * glowPulse)
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(5.0, radius * 0.04)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.035),
@@ -410,7 +423,7 @@ class ImmuneGaugePainter extends CustomPainter {
       math.pi * 0.84,
       false,
       Paint()
-        ..color = const Color(0xFFFF4D4D)
+        ..color = accentColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(1.6, radius * 0.014),
     );
@@ -418,7 +431,9 @@ class ImmuneGaugePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant ImmuneGaugePainter oldDelegate) {
-    return oldDelegate.progress != progress || oldDelegate.glowPulse != glowPulse;
+    return oldDelegate.progress != progress ||
+        oldDelegate.glowPulse != glowPulse ||
+        oldDelegate.accentColor != accentColor;
   }
 }
 

@@ -11,11 +11,15 @@ class ImmuneStrengthGauge extends StatefulWidget {
     super.key,
     required this.percent,
     required this.title,
+    this.accentColor = const Color(0xFFFF3B3B),
   });
 
   /// Percent value (e.g. 30 for 30%).
   final double percent;
   final String title;
+
+  /// Custom gauge theme color (e.g. Yellow Color(0xFFFFCC00) for Lungs, Red for Immune).
+  final Color accentColor;
 
   @override
   State<ImmuneStrengthGauge> createState() => _ImmuneStrengthGaugeState();
@@ -43,7 +47,7 @@ class _ImmuneStrengthGaugeState extends State<ImmuneStrengthGauge>
   @override
   void didUpdateWidget(covariant ImmuneStrengthGauge oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.percent != widget.percent) {
+    if (oldWidget.percent != widget.percent || oldWidget.accentColor != widget.accentColor) {
       _animController
         ..value = 0.0
         ..forward();
@@ -108,6 +112,7 @@ class _ImmuneStrengthGaugeState extends State<ImmuneStrengthGauge>
                           child: CustomPaint(
                             painter: ImmuneGaugePainter(
                               progress: currentProgress,
+                              accentColor: widget.accentColor,
                             ),
                           ),
                         ),

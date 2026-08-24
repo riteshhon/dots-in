@@ -14,7 +14,7 @@ class ImmuneRecommendationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final headerTitle = data.cardHeader ?? 'Immune System Recommendation:';
 
     return Container(
       width: double.infinity,
@@ -25,58 +25,70 @@ class ImmuneRecommendationCard extends StatelessWidget {
           color: AppColors.accentHolo.withValues(alpha: 0.50),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Title ────────────────────────────────────────────────────────
+          // ── Header Title ("Immune System Recommendation:") ───────────────
+          Text(
+            headerTitle,
+            style: const TextStyle(
+              fontFamily: AppFonts.display,
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 17.5,
+              letterSpacing: 0.3,
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          // ── Subtitle / Intro ─────────────────────────────────────────────
           Text(
             data.recommendationTitle,
-            style: tt.headlineSmall?.copyWith(
-              fontFamily: AppFonts.display,
-              color: AppColors.onBackground,
-              fontWeight: FontWeight.w600,
-              fontSize: 15,
-              letterSpacing: 0.35,
-              height: 1.2,
+            style: const TextStyle(
+              fontFamily: AppFonts.body,
+              color: Colors.white,
+              fontSize: 11.5,
+              height: 1.40,
+              fontWeight: FontWeight.w500,
             ),
           ),
 
-          // ── Optional intro line ──────────────────────────────────────────
+          // ── "We recommend:" label ───────────────────────────────────────
           if (data.recommendationIntro != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: 10),
             Text(
               data.recommendationIntro!,
-              style: tt.bodySmall?.copyWith(
+              style: const TextStyle(
                 fontFamily: AppFonts.body,
-                color: AppColors.onSurfaceMuted,
-                fontSize: 12.5,
-                height: 1.45,
-                fontWeight: FontWeight.w500,
+                color: Colors.white,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
 
           // ── Bullet list ──────────────────────────────────────────────────
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 8),
           ...data.recommendations.map(
             (tip) => Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.only(bottom: 7),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 6, right: 8),
-                    child: Icon(Icons.circle, size: 5, color: AppColors.onBackground),
+                    child: Icon(Icons.circle, size: 4.5, color: Colors.white),
                   ),
                   Expanded(
                     child: Text(
                       tip,
-                      style: tt.bodySmall?.copyWith(
+                      style: const TextStyle(
                         fontFamily: AppFonts.body,
-                        color: AppColors.onBackground,
-                        fontSize: 12.5,
-                        height: 1.4,
+                        color: Colors.white,
+                        fontSize: 11.5,
+                        height: 1.40,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -84,35 +96,35 @@ class ImmuneRecommendationCard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
 
           // ── Strengths ────────────────────────────────────────────────────
-          const SizedBox(height: AppSpacing.md),
           Text(
             data.strengthsTitle,
-            style: tt.titleSmall?.copyWith(
+            style: const TextStyle(
               fontFamily: AppFonts.display,
-              color: AppColors.onBackground,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 19.0,
               letterSpacing: 0.3,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 10),
           _MetricGrid(tags: data.strengths, tone: MetricChipTone.strength),
+          const SizedBox(height: 16),
 
           // ── Weakness ─────────────────────────────────────────────────────
-          const SizedBox(height: AppSpacing.lg),
           Text(
             data.weaknessTitle,
-            style: tt.titleSmall?.copyWith(
+            style: const TextStyle(
               fontFamily: AppFonts.display,
-              color: AppColors.onBackground,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 19.0,
               letterSpacing: 0.3,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 10),
           _MetricGrid(tags: data.weaknesses, tone: MetricChipTone.weakness),
         ],
       ),

@@ -30,6 +30,7 @@ class _HologramBodyViewState extends State<HologramBodyView>
   late final AnimationController _pulse;
 
   static const double _height = 460;
+
   /// Matches `assets/images/hologram_body.png` (437×571).
   static const double _fallbackAspect = 437 / 571;
   static const double _bottomInset = 2;
@@ -65,8 +66,9 @@ class _HologramBodyViewState extends State<HologramBodyView>
   }
 
   Future<void> _resolveImageSize() async {
-    final stream =
-        AssetImage(AppAssets.hologramBody).resolve(ImageConfiguration.empty);
+    final stream = AssetImage(
+      AppAssets.hologramBody,
+    ).resolve(ImageConfiguration.empty);
     late ImageStreamListener listener;
     listener = ImageStreamListener((info, _) {
       if (!mounted) return;
@@ -190,10 +192,7 @@ class _HologramBodyViewState extends State<HologramBodyView>
     if (card == null) {
       return Offset.zero;
     }
-    return Offset(
-      h.tagOnLeft ? card.right : card.left,
-      card.center.dy,
-    );
+    return Offset(h.tagOnLeft ? card.right : card.left, card.center.dy);
   }
 
   @override
@@ -258,6 +257,11 @@ class _HologramBodyViewState extends State<HologramBodyView>
                       ),
                     ),
                     for (var i = 0; i < widget.highlights.length; i++)
+                      _buildHotspot(
+                        widget.highlights[i],
+                        hotspots[widget.highlights[i].id]!,
+                      ),
+                    for (var i = 0; i < widget.highlights.length; i++)
                       _buildTag(
                         widget.highlights[i],
                         hotspots[widget.highlights[i].id]!,
@@ -285,8 +289,7 @@ class _HologramBodyViewState extends State<HologramBodyView>
     double appear,
   ) {
     final stagger = ((index + 1) * 0.12).clamp(0.0, 0.45);
-    final cardAppear =
-        ((appear - stagger) / (1.0 - stagger)).clamp(0.0, 1.0);
+    final cardAppear = ((appear - stagger) / (1.0 - stagger)).clamp(0.0, 1.0);
     final scale = Curves.easeOutBack.transform(cardAppear);
     final pos = _tagPos(h, hotspot, area, cardRects);
 
@@ -302,6 +305,30 @@ class _HologramBodyViewState extends State<HologramBodyView>
           onTap: widget.onHighlightTap != null
               ? () => widget.onHighlightTap!(h)
               : null,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHotspot(BodyHighlight h, Offset hotspot) {
+    const size = 44.0;
+
+    return Positioned(
+      left: hotspot.dx - size / 2,
+      top: hotspot.dy - size / 2,
+      child: MouseRegion(
+        cursor: widget.onHighlightTap != null
+            ? SystemMouseCursors.click
+            : MouseCursor.defer,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onHighlightTap != null
+              ? () => widget.onHighlightTap!(h)
+              : null,
+          child: const SizedBox(
+            width: size,
+            height: size,
+          ),
         ),
       ),
     );

@@ -1,0 +1,111 @@
+{
+  "screen_title": "Lungs Conditions Overview",
+  "hero": {
+    "title": "Lungs Condition",
+    "image_asset": "assets/images/lungs_organ.png",
+    "parts": {
+      "trachea": { "x": 0.50, "y": 0.17 },
+      "upper_left_lobe": { "x": 0.35, "y": 0.38 },
+      "lower_left_lobe": { "x": 0.35, "y": 0.54 },
+      "upper_right_lobe": { "x": 0.65, "y": 0.38 },
+      "lower_right_lobe": { "x": 0.65, "y": 0.54 }
+    },
+    "highlights": [
+      {
+        "id": "better_respiration",
+        "part": "trachea",
+        "label": "Better Respiration\nCondition than Past.",
+        "type": "info",
+        "side": "left"
+      },
+      {
+        "id": "minor_blockage",
+        "part": "lower_left_lobe",
+        "label": "Notice a minor\nblockage in the lower.",
+        "type": "warning",
+        "side": "left"
+      },
+      {
+        "id": "recovery_phase",
+        "part": "upper_right_lobe",
+        "label": "Recovery phase\nwith better\noxygen Supply",
+        "type": "info",
+        "action": "View in Details ->",
+        "side": "right"
+      }
+    ]
+  },
+  "gauge": {
+    "title": "Lungs Condition",
+    "percent": 66
+  },
+  "recommendation": {
+    "title": "Lungs Health Recommendation :",
+    "items": [
+      "Maintaining healthy lungs is essential for overall well-being and vitality",
+      "Eating a lung friendly diet rich in fruits, vegetables, whole grains, and antioxidants to support respiratory health.",
+      "Avoiding smoking, air pollution, and harmful chemicals to protect lung function.",
+      "Staying active with regular aerobic exercise, such as walking, swimming, or cycling, to strengthen lung capacity.",
+      "Practicing deep breathing exercises and maintaining good indoor air quality."
+    ],
+    "strengths_title": "Strengths :",
+    "weakness_title": "Weakness :",
+    "strengths": [
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" }
+    ],
+    "weaknesses": [
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" },
+      { "value": "0.05", "name": "HCV Antibody" }
+    ]
+  },
+  "risk_assessment": {
+    "title": "Chronic Lungs Disease Risk Assessment",
+    "metrics": [
+      {
+        "name": "Mentzer",
+        "reference": "12.3 - 15.5 secs",
+        "value": "16.7",
+        "tone": "warning"
+      },
+      {
+        "name": "HCV Antibody",
+        "reference": "< 0.389",
+        "value": "56.6",
+        "tone": "positive"
+      },
+      {
+        "name": "Apolipoprotein A1",
+        "reference": "12.3 - 15.5 secs",
+        "value": "14.9",
+        "tone": "danger"
+      },
+      {
+        "name": "Prothrombine Time",
+        "reference": "12.3 - 15.5 secs",
+        "value": "6.2",
+        "tone": "warning"
+      },
+      {
+        "name": "HCV Antibody",
+        "reference": "< 0.389",
+        "value": "26.0",
+        "tone": "positive"
+      },
+      {
+        "name": "Immunoglobulin E2",
+        "reference": "< 152.9 kUI/L",
+        "value": "69",
+        "tone": "danger"
+      }
+    ]
+  }
+}

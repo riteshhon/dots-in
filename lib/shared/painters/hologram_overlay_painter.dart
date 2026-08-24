@@ -8,10 +8,12 @@ class PlatformRingOverlayPainter extends CustomPainter {
   PlatformRingOverlayPainter({
     required this.ringT,
     this.centerYFactor = 0.84,
+    this.drawPedestalOnly = false,
   });
 
   final double ringT;
   final double centerYFactor;
+  final bool drawPedestalOnly;
 
   static const _blueMain = Color(0xFF003BE5);
   static const _blueBright = Color(0xFF007BFF);
@@ -20,53 +22,55 @@ class PlatformRingOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // A. Glowing Blue Circular Background Disc & Hologram Grid behind body core
-    final bodyCenter = Offset(size.width * 0.5, size.height * 0.36);
-    final bgRadius = size.width * 0.38;
+    if (!drawPedestalOnly) {
+      // A. Glowing Blue Circular Background Disc & Hologram Grid behind body core
+      final bodyCenter = Offset(size.width * 0.5, size.height * 0.36);
+      final bgRadius = size.width * 0.38;
 
-    // 1. Soft Radial Blue/Cyan Hologram Aura Disc behind body
-    canvas.drawCircle(
-      bodyCenter,
-      bgRadius * 1.15,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          bodyCenter,
-          bgRadius * 1.15,
-          [
-            _cyanGlow.withValues(alpha: 0.18),
-            _blueMain.withValues(alpha: 0.12),
-            Colors.transparent,
-          ],
-          const [0.0, 0.5, 1.0],
-        ),
-    );
-
-    // 2. Concentric Hologram Circular Grid Rings
-    final circlePaint = Paint()
-      ..color = _cyanGlow.withValues(alpha: 0.22)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-
-    canvas.drawCircle(bodyCenter, bgRadius * 0.95, circlePaint);
-    canvas.drawCircle(bodyCenter, bgRadius * 0.65, circlePaint);
-    canvas.drawCircle(bodyCenter, bgRadius * 0.35, circlePaint);
-
-    // 3. Rotating Dashed Circular Scanner Arc behind body
-    final rotAngle = ringT * math.pi * 2;
-    final arcPaint = Paint()
-      ..color = _cyanGlow.withValues(alpha: 0.45)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8;
-
-    final arcRect = Rect.fromCircle(center: bodyCenter, radius: bgRadius * 0.95);
-    for (int i = 0; i < 4; i++) {
-      canvas.drawArc(
-        arcRect,
-        rotAngle + (i * math.pi / 2) + 0.2,
-        0.5,
-        false,
-        arcPaint,
+      // 1. Soft Radial Blue/Cyan Hologram Aura Disc behind body
+      canvas.drawCircle(
+        bodyCenter,
+        bgRadius * 1.15,
+        Paint()
+          ..shader = ui.Gradient.radial(
+            bodyCenter,
+            bgRadius * 1.15,
+            [
+              _cyanGlow.withValues(alpha: 0.18),
+              _blueMain.withValues(alpha: 0.12),
+              Colors.transparent,
+            ],
+            const [0.0, 0.5, 1.0],
+          ),
       );
+
+      // 2. Concentric Hologram Circular Grid Rings
+      final circlePaint = Paint()
+        ..color = _cyanGlow.withValues(alpha: 0.22)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2;
+
+      canvas.drawCircle(bodyCenter, bgRadius * 0.95, circlePaint);
+      canvas.drawCircle(bodyCenter, bgRadius * 0.65, circlePaint);
+      canvas.drawCircle(bodyCenter, bgRadius * 0.35, circlePaint);
+
+      // 3. Rotating Dashed Circular Scanner Arc behind body
+      final rotAngle = ringT * math.pi * 2;
+      final arcPaint = Paint()
+        ..color = _cyanGlow.withValues(alpha: 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.8;
+
+      final arcRect = Rect.fromCircle(center: bodyCenter, radius: bgRadius * 0.95);
+      for (int i = 0; i < 4; i++) {
+        canvas.drawArc(
+          arcRect,
+          rotAngle + (i * math.pi / 2) + 0.2,
+          0.5,
+          false,
+          arcPaint,
+        );
+      }
     }
 
     // B. Rotating 3D Sci-Fi Pedestal Platform Overlay under feet
@@ -276,43 +280,31 @@ class CalloutLinksPainter extends CustomPainter {
         );
       }
 
-      if (h.isInfo) {
-        // Green target ring for neck (concentric target ring + pulse glow + center core)
-        final ringRadius = 9.0 + pulse * 2.5;
-        final targetRingPaint = Paint()
-          ..color = h.color.withValues(alpha: 0.90)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.8;
-        canvas.drawCircle(h.hotspot, ringRadius, targetRingPaint);
+      // Hotspot glowing dot point (without outer circular ring)
+      final r = 4.5 + pulse * 1.0;
 
-        final outerAuraPaint = Paint()
-          ..color = h.color.withValues(alpha: 0.30)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4.0
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
-        canvas.drawCircle(h.hotspot, ringRadius + 3, outerAuraPaint);
+      // Soft ambient glow aura behind dot
+      canvas.drawCircle(
+        h.hotspot,
+        r * 2.5,
+        Paint()
+          ..color = h.color.withValues(alpha: 0.40)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+      );
 
-        canvas.drawCircle(h.hotspot, 4.0, Paint()..color = h.color);
-        canvas.drawCircle(h.hotspot, 1.8, Paint()..color = Colors.white);
-      } else {
-        // Hotspot glow aura for warning tags (lungs, knee)
-        final r = 4.5 + pulse * 1.2;
-        canvas.drawCircle(
-          h.hotspot,
-          r * 2.8,
-          Paint()
-            ..color = h.color.withValues(alpha: 0.40)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-        );
-        // Hotspot outer colored circle
-        canvas.drawCircle(h.hotspot, r, Paint()..color = h.color);
-        // Hotspot inner white core
-        canvas.drawCircle(
-          h.hotspot,
-          r * 0.45,
-          Paint()..color = Colors.white,
-        );
-      }
+      // Solid colored dot
+      canvas.drawCircle(
+        h.hotspot,
+        r,
+        Paint()..color = h.color,
+      );
+
+      // Inner white core dot
+      canvas.drawCircle(
+        h.hotspot,
+        r * 0.45,
+        Paint()..color = Colors.white,
+      );
     }
   }
 

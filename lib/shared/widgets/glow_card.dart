@@ -9,7 +9,7 @@ class GlowCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
-    this.glow = true,
+    this.glow = false,
     this.borderRadius = AppSpacing.radiusXl,
     this.borderColor,
   });

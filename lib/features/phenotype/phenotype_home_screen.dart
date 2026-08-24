@@ -7,6 +7,7 @@ import '../../shared/widgets/immune_strength_gauge.dart';
 import '../../shared/widgets/segmented_pill.dart';
 import 'data/phenotype_models.dart';
 import 'data/phenotype_repository.dart';
+import 'lungs_conditions_overview_screen.dart';
 import 'widgets/condition_about_card.dart';
 import 'widgets/health_conditions_overview.dart';
 import 'widgets/immune_recommendation_card.dart';
@@ -45,6 +46,29 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
     });
   }
 
+  void _onHighlightTap(BodyHighlight highlight) {
+    if (highlight.id == 'lungs') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const LungsConditionsOverviewScreen(),
+        ),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          highlight.action != null
+              ? '${highlight.label} - ${highlight.action}'
+              : highlight.label,
+        ),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,11 +78,7 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF06140A),
-              Color(0xFF000000),
-              Color(0xFF0A0505),
-            ],
+            colors: [Color(0xFF06140A), Color(0xFF000000), Color(0xFF0A0505)],
             stops: [0.0, 0.45, 1.0],
           ),
         ),
@@ -68,9 +88,7 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) {
                 return const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.accentHolo,
-                  ),
+                  child: CircularProgressIndicator(color: AppColors.accentHolo),
                 );
               }
               if (snapshot.hasError || !snapshot.hasData) {
@@ -109,6 +127,7 @@ class _PhenotypeHomeScreenState extends State<PhenotypeHomeScreen> {
                         const SizedBox(height: AppSpacing.xl),
                         HealthConditionsOverview(
                           data: data.bodyOverview,
+                          onHighlightTap: _onHighlightTap,
                         ),
                         const SizedBox(height: AppSpacing.lg),
                         Center(
